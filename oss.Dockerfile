@@ -14,6 +14,10 @@ FROM mautic/mautic:${MAUTIC_VERSION}
 ARG AMAZON_SES_PLUGIN_VERSION=1.0.45
 ARG MULTI_CAPTCHA_PLUGIN_VERSION=1.0.9
 ARG TIMEZONEDB_VERSION=2026.6
+# Upgrades the installed Apache packages to the newest Debian security release.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade apache2 apache2-bin apache2-data apache2-utils \
+ && rm -rf /var/lib/apt/lists/*
 RUN pecl install "timezonedb-${TIMEZONEDB_VERSION}" \
  && docker-php-ext-enable --ini-name 0-timezonedb.ini timezonedb \
  && rm -rf /tmp/pear
